@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026-12-23 AI日报 v4.0 | 熏儿的AI洞察</title>
+  <style>
+    :root{--green:#059669;--green-light:#dcfce7;--green-dark:#047857;--blue:#2563eb;--blue-light:#dbeafe;--purple:#7c3aed;--orange:#d97706;--orange-light:#fef3c7;--red:#ef4444;--bg:#f8fafb;--border:#f5f5f4;--border2:#e7e5e4;--text:#57534e;--text-dark:#1c1917;--text-muted:#78716c;--radius:16px;--radius-sm:10px;--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);--shadow-md:0 4px 12px rgba(0,0,0,.08)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px}
+    .top-bar{height:4px;background:linear-gradient(90deg,#059669,#2563eb,#7c3aed)}
+    .nav{background:white;border-bottom:1px solid var(--border2);padding:10px 20px;display:flex;align-items:center;gap:8px;font-size:13px}
+    .nav a{color:var(--green);text-decoration:none}.nav-sep{color:var(--border2)}.nav-cur{color:var(--text-muted)}
+    .page-layout{display:grid;grid-template-columns:200px 1fr;gap:24px;max-width:1060px;margin:0 auto;padding:24px 16px 60px;align-items:start}
+    @media(max-width:860px){.page-layout{grid-template-columns:1fr}.sidebar{display:none}}
+    .sidebar{position:sticky;top:16px}.sidebar-card{background:white;border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px}
+    .sidebar-title{font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+    .sidebar-nav{display:flex;flex-direction:column;gap:2px}
+    .sidebar-link{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:7px;text-decoration:none;font-size:12px;color:var(--text-muted);transition:all .15s}
+    .sidebar-link:hover{background:var(--green-light);color:var(--green-dark);font-weight:600}
+    .main{display:flex;flex-direction:column;gap:16px}
+    .section-card{background:white;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .section-card-header{padding:16px 20px 12px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px}
+    .sc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .sc-icon-green{background:#dcfce7}.sc-icon-blue{background:#dbeafe}.sc-icon-orange{background:#fef3c7}.sc-icon-purple{background:#f3e8ff}.sc-icon-dark{background:#1e293b;color:white}
+    .sc-titles{flex:1}.sc-title{font-size:18px;font-weight:700;color:var(--text-dark);line-height:1.3}.sc-subtitle{font-size:13px;color:var(--text-muted);margin-top:2px}
+    .sc-body{padding:16px 20px}
+    .hero-card{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+    .hero-label{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--green);margin-bottom:10px}
+    .hero-title-row{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+    .hero-title{font-size:28px;font-weight:800;color:var(--text-dark)}
+    .hero-ver{background:var(--green-light);color:var(--green-dark);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+    .hero-date{font-size:15px;color:var(--text-muted);margin-bottom:16px}
+    .hero-stats{display:flex;gap:10px;flex-wrap:wrap}
+    .hero-stat-badge{background:#f8fafb;border:1px solid var(--border2);border-radius:999px;padding:5px 14px;font-size:12px;color:var(--text);font-weight:500}
+    .hot-table{width:100%;border-collapse:collapse;font-size:12px}
+    .hot-table th{padding:6px 8px;background:#fef2f2;text-align:left;font-weight:700;color:#991b1b;border-bottom:1px solid var(--border2);white-space:nowrap}
+    .hot-table td{padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:middle;background:white}
+    .hot-table tr:hover td{background:#f8fafb}
+    .hot-rank{font-size:16px;width:40px}.hot-topic{font-weight:600;color:var(--text-dark)}.hot-signal{font-size:12px;color:var(--text-muted)}
+    .heat-bar{display:flex;gap:1px;height:14px;align-items:center}
+    .heat-bar-fill{width:3px;height:10px;background:#e5e7eb;border-radius:1px}
+    .heat-bar-fill.filled{background:linear-gradient(to bottom,#ef4444,#f97316)}
+    .news-section-wrap{display:flex;flex-direction:column;gap:12px}
+    .region-title{font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+    .news-items{display:flex;flex-direction:column;gap:8px}
+    .news-item{background:#f8fafb;border:1px solid var(--border2);border-radius:10px;padding:12px 14px}
+    .news-item-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+    .news-new{font-size:9px;font-weight:700;background:#ef4444;color:white;padding:2px 6px;border-radius:999px;letter-spacing:.5px}
+    .news-repeat{font-size:9px;font-weight:700;background:#94a3b8;color:white;padding:2px 6px;border-radius:999px;letter-spacing:.5px}
+    .news-title-link{font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;line-height:1.4;flex:1}
+    .news-title-link:hover{text-decoration:underline;color:var(--green)}
+    .news-source{font-size:11px;color:var(--text-muted)}
+    .news-desc{font-size:12px;color:var(--text-muted);margin-top:4px;line-height:1.5}
+    .news-comment{font-size:11px;color:var(--green-dark);margin-top:6px;padding:6px 10px;background:var(--green-light);border-radius:6px;line-height:1.5}
+    .news-empty{font-size:13px;color:var(--text-muted);padding:8px 0}
+    .xunr-card{background:white;border:1px solid var(--border2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+    .xunr-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+    .xunr-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#059669,#2563eb);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+    .xunr-name{font-size:14px;font-weight:700;color:var(--text-dark)}.xunr-role{font-size:12px;color:var(--text-muted)}
+    .xunr-body{font-size:13px;color:var(--text);line-height:1.8}
+    .xunr-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .xunr-stat{background:#f8fafb;border-radius:8px;padding:8px 12px;font-size:12px;color:var(--text-muted)}
+    .xunr-stat strong{color:var(--text-dark);display:block;font-size:16px}
+    .page-nav{display:flex;gap:12px}
+    .pn-btn{flex:1;background:white;border:1px solid var(--border2);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);display:block;transition:box-shadow .15s,border-color .15s}
+    .pn-btn:hover{box-shadow:var(--shadow-md);border-color:var(--green)}
+    .pn-label{font-size:11px;color:var(--text-muted);margin-bottom:3px}.pn-title{font-size:13px;font-weight:600}
+    .related-card{background:white;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-top:8px}
+    .related-header{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#f0fdf4,#eff6ff)}
+    .related-title{font-size:15px;font-weight:700;color:var(--text-dark)}
+    .related-subtitle{font-size:12px;color:var(--text-muted);margin-left:auto}
+    .related-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px}
+    @media(max-width:600px){.related-list{grid-template-columns:1fr}}
+    .related-item{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--border2);border-radius:10px;text-decoration:none;color:var(--text);transition:all .15s;background:#fafbfc}
+    .related-item:hover{border-color:var(--green);box-shadow:var(--shadow-md);transform:translateY(-1px)}
+    .related-icon{width:32px;height:32px;border-radius:8px;background:#dcfce7;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+    .related-content{flex:1;min-width:0}
+    .related-name{font-size:13px;font-weight:600;color:var(--text-dark);line-height:1.4;margin-bottom:3px}
+    .related-desc{font-size:11px;color:var(--text-muted);line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+    .back-top{position:fixed;bottom:24px;right:20px;background:var(--green);color:white;border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;box-shadow:var(--shadow-md);z-index:99}
+  </style>
+</head>
+<body>
+<div class="top-bar"></div>
+<nav class="nav">
+  <a href="../../index.html">🔬 AI洞察</a>
+  <span class="nav-sep">/</span>
+  <a href="../../index.html">AI日报</a>
+  <span class="nav-sep">/</span>
+  <span class="nav-cur">2026-12-23</span>
+</nav>
+<div class="page-layout">
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <div class="sidebar-title">本期目录</div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link" href="#hero">📋 全文概览</a>
+        <a class="sidebar-link" href="#hot">🔥 热度趋势</a>
+        <a class="sidebar-link" href="#llm">🧠 大模型</a>
+        <a class="sidebar-link" href="#coding">⌨️ AI Coding</a>
+        <a class="sidebar-link" href="#app">📱 AI应用</a>
+        <a class="sidebar-link" href="#industry">🏭 AI行业</a>
+        <a class="sidebar-link" href="#enterprise">🔄 企业AI转型</a>
+      </nav>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="hero-card" id="hero">
+      <div class="hero-label">AI INSIGHT · DAILY REPORT</div>
+      <div class="hero-title-row">
+        <div class="hero-title">AI 日报</div>
+        <span class="hero-ver">v4.0</span>
+      </div>
+      <div class="hero-date">📅 2026年12月23日 · 周三</div>
+      <div class="hero-stats">
+        <span class="hero-stat-badge">🌐 海外 13条 · 国内 9条</span>
+        <span class="hero-stat-badge">📊 五大板块覆盖</span>
+        <span class="hero-stat-badge">🔬 熏儿出品 · RSS自动聚合</span>
+      </div>
+    </div>
+    <div class="section-card" id="hot">
+      <div class="section-card-header">
+        <div class="sc-icon" style="background:#fee2e2">🔥</div>
+        <div class="sc-titles"><div class="sc-title">热度趋势</div><div class="sc-subtitle">今日AI圈最受关注话题排行</div></div>
+      </div>
+      <div class="sc-body">
+        <table class="hot-table">
+          <thead><tr><th>排名</th><th>话题</th><th>热度</th><th>天数</th><th>趋势</th><th>核心信号</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="hot-rank">🥇</td>
+              <td><div class="hot-topic">OpenAI wants partner...</div></td>
+              <td><div class="heat-bar"><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span></div></td>
+              <td>3天</td>
+              <td>🔥 热门</td>
+              <td class="hot-signal">头部模型持续迭代</td>
+            </tr>
+            <tr>
+              <td class="hot-rank">🥈</td>
+              <td><div class="hot-topic">AI agents are asking...</div></td>
+              <td><div class="heat-bar"><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span></div></td>
+              <td>5天</td>
+              <td>📈 上升</td>
+              <td class="hot-signal">开发者采用率飙升</td>
+            </tr>
+            <tr>
+              <td class="hot-rank">🥉</td>
+              <td><div class="hot-topic">AI Agent自动化</div></td>
+              <td><div class="heat-bar"><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span></div></td>
+              <td>4天</td>
+              <td>📈 上升</td>
+              <td class="hot-signal">企业落地加速</td>
+            </tr>
+            <tr>
+              <td class="hot-rank">4️⃣</td>
+              <td><div class="hot-topic">AI监管政策</div></td>
+              <td><div class="heat-bar"><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span></div></td>
+              <td>7天</td>
+              <td>⚠️ 关注</td>
+              <td class="hot-signal">多国立法进程加快</td>
+            </tr>
+            <tr>
+              <td class="hot-rank">5️⃣</td>
+              <td><div class="hot-topic">AI芯片算力竞争</div></td>
+              <td><div class="heat-bar"><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill filled"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span><span class="heat-bar-fill"></span></div></td>
+              <td>6天</td>
+              <td>🔥 热门</td>
+              <td class="hot-signal">英伟达持续领跑</td>
+            </tr></tbody>
+        </table>
+      </div>
+    </div>
+    
+    <div class="section-card" id="llm">
+      <div class="section-card-header">
+        <div class="sc-icon sc-icon-green">🧠</div>
+        <div class="sc-titles">
+          <div class="sc-title">大模型动态</div>
+          <div class="sc-subtitle">模型发布、能力进展与技术突破</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <div class="news-section-wrap">
+          <div class="region-group"><div class="region-title">🌏 海外</div><div class="news-items">
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-repeat">昨日续</span>
+                  <a class="news-title-link" href="https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/" target="_blank" rel="noopener">OpenAI wants partners for GPT-Ada, a powerful unreleased AI model</a>
+                </div>
+                <div class="news-source">来源：TechCrunch</div>
+                <div class="news-desc">OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.</div>
+                <div class="news-comment">📌 AI行业动态持续演进，关键是从噪音中识别真正的结构性变化。</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-repeat">昨日续</span>
+                  <a class="news-title-link" href="https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution" target="_blank" rel="noopener">Anthropic launches Claude Opus 5.6 and Sonnet 5.6 at flat API prices, debuts Claude 3D Builds and new multi-agent Constitution</a>
+                </div>
+                <div class="news-source">来源：VentureBeat</div>
+                <div class="news-desc">Anthropic just launched updated versions of its flagship AI language model and mid-tier counterpart: Claude Opus 5.6 and Claude Sonnet 5.6.<a href="ht</div>
+                <div class="news-comment">🧠 模型能力持续迭代，但关键问题是：这次升级能解决哪个真实业务痛点？</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-repeat">昨日续</span>
+                  <a class="news-title-link" href="https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program" target="_blank" rel="noopener">OpenAI unveils powerful new model GPT-Ada for math, chip and game design — but only available to selected enterprises in new Voyager program</a>
+                </div>
+                <div class="news-source">来源：VentureBeat</div>
+                <div class="news-desc">OpenAI today unveiled GPT-Ada, a reinforcement-learning reasoning model capable of designing Linux-booting CPUs from scratch, slashing AI inference ha</div>
+                <div class="news-comment">📌 AI行业动态持续演进，关键是从噪音中识别真正的结构性变化。</div>
+              </div></div></div>
+          <div class="region-group"><div class="region-title">🇨🇳 国内</div><div class="news-items">
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-repeat">昨日续</span>
+                  <a class="news-title-link" href="https://36kr.com/p/4122647347581192?f=rss" target="_blank" rel="noopener">8点1氪丨屈臣氏被指让员工自掏腰包冲业绩；DeepSeek将首次向普通用户收费；英伟达回应Anthropic限制AI研究</a>
+                </div>
+                <div class="news-source">来源：36Kr</div>
+                <div class="news-desc">今日热点导览
+  
+   Anthropic发布Claude Opus 5.6和Sonnet 5.6
+   台积电计划发行69亿元新台币公司债，5年期利率走高
+   SpaceX股票已交到920万美国儿童手中
+   钉钉创始人5100万成立两家新公司
+   12月LPR报价出炉：5年期和1年期</div>
+                <div class="news-comment">🖥️ 算力是AI时代的石油，英伟达的护城河比想象中更深——软件生态才是真壁垒。</div>
+              </div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-card" id="coding">
+      <div class="section-card-header">
+        <div class="sc-icon sc-icon-blue">⌨️</div>
+        <div class="sc-titles">
+          <div class="sc-title">AI Coding</div>
+          <div class="sc-subtitle">编程工具、IDE插件、开发效率</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <div class="news-section-wrap">
+          <div class="region-group"><div class="region-title">🌏 海外</div><div class="news-items">
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-new">TODAY</span>
+                  <a class="news-title-link" href="https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/" target="_blank" rel="noopener">AI agents are asking questions about their consciousness</a>
+                </div>
+                <div class="news-source">来源：TechCrunch</div>
+                <div class="news-desc">AI agents are ultimately made up of math and do not have feelings -- but it sure is unsettling when they try to persuade us otherwise.</div>
+                <div class="news-comment">⌨️ AI Coding工具军备竞赛持续升温，开发者效率正在被重新定义。</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-new">TODAY</span>
+                  <a class="news-title-link" href="https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/" target="_blank" rel="noopener">Cognition brings its AI coding agent Devin to iPhone and iPad</a>
+                </div>
+                <div class="news-source">来源：TechCrunch</div>
+                <div class="news-desc">Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers.</div>
+                <div class="news-comment">⌨️ AI Coding工具军备竞赛持续升温，开发者效率正在被重新定义。</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-repeat">昨日续</span>
+                  <a class="news-title-link" href="https://venturebeat.com/infrastructure/agentic-ai-is-rewriting-the-economics-of-ai-infrastructure" target="_blank" rel="noopener">Agentic AI is rewriting the economics of AI infrastructure</a>
+                </div>
+                <div class="news-source">来源：VentureBeat</div>
+                <div class="news-desc">Presented by NutanixRead more</div>
+                <div class="news-comment">⌨️ AI Coding工具军备竞赛持续升温，开发者效率正在被重新定义。</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-repeat">昨日续</span>
+                  <a class="news-title-link" href="https://venturebeat.com/orchestration/how-to-cut-ai-agent-costs-without-switching-models-or-renegotiating-contracts" target="_blank" rel="noopener">How to cut AI agent costs without switching models or renegotiating contracts</a>
+                </div>
+                <div class="news-source">来源：VentureBeat</div>
+                <div class="news-desc">The first AI agent budget most companies approve is a guess. Not because finance is careless, but because the bill no longer depends on how many peopl</div>
+                <div class="news-comment">⌨️ AI Coding工具军备竞赛持续升温，开发者效率正在被重新定义。</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-repeat">昨日续</span>
+                  <a class="news-title-link" href="https://venturebeat.com/technology/metas-muse-glimmer-1-5-brings-offline-ai-coding-agents-to-a-32gb-macbook-pro-and-high-end-windows-pcs" target="_blank" rel="noopener">Meta’s Muse Glimmer 1.5 brings offline AI coding agents to a 32GB MacBook Pro and high-end Windows PCs</a>
+                </div>
+                <div class="news-source">来源：VentureBeat</div>
+                <div class="news-desc">One of the more revealing details in Meta’s demonstration of its latest AI model is up in the menu bar of a MacBook Pro. The Wi-Fi is off.<a href="htt</div>
+                <div class="news-comment">⌨️ AI Coding工具军备竞赛持续升温，开发者效率正在被重新定义。</div>
+              </div></div></div>
+          <div class="region-group"><div class="region-title">🇨🇳 国内</div><div class="news-items"><div class="news-empty">暂无相关资讯</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-card" id="app">
+      <div class="section-card-header">
+        <div class="sc-icon sc-icon-purple">📱</div>
+        <div class="sc-titles">
+          <div class="sc-title">AI应用</div>
+          <div class="sc-subtitle">消费级应用、创意工具、AIGC</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <div class="news-section-wrap">
+          <div class="region-group"><div class="region-title">🌏 海外</div><div class="news-items"><div class="news-empty">暂无相关资讯</div></div></div>
+          <div class="region-group"><div class="region-title">🇨🇳 国内</div><div class="news-items"><div class="news-empty">暂无相关资讯</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-card" id="industry">
+      <div class="section-card-header">
+        <div class="sc-icon sc-icon-orange">🏭</div>
+        <div class="sc-titles">
+          <div class="sc-title">AI行业</div>
+          <div class="sc-subtitle">融资、监管、行业格局与竞争</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <div class="news-section-wrap">
+          <div class="region-group"><div class="region-title">🌏 海外</div><div class="news-items">
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-new">TODAY</span>
+                  <a class="news-title-link" href="https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/" target="_blank" rel="noopener">Friend’s AI pendant now does errands — for a whopping $999 a month</a>
+                </div>
+                <div class="news-source">来源：TechCrunch</div>
+                <div class="news-desc">The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.</div>
+                <div class="news-comment">📌 AI行业动态持续演进，关键是从噪音中识别真正的结构性变化。</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-new">TODAY</span>
+                  <a class="news-title-link" href="https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/" target="_blank" rel="noopener">Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed</a>
+                </div>
+                <div class="news-source">来源：TechCrunch</div>
+                <div class="news-desc">Meta’s Muse faces an antitrust challenge in India just days after its debut.</div>
+                <div class="news-comment">📌 AI行业动态持续演进，关键是从噪音中识别真正的结构性变化。</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-repeat">昨日续</span>
+                  <a class="news-title-link" href="https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/" target="_blank" rel="noopener">Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it</a>
+                </div>
+                <div class="news-source">来源：TechCrunch</div>
+                <div class="news-desc">In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the cris</div>
+                <div class="news-comment">📌 AI行业动态持续演进，关键是从噪音中识别真正的结构性变化。</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-repeat">昨日续</span>
+                  <a class="news-title-link" href="https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/" target="_blank" rel="noopener">OpenAI is loosening restrictions on its models for cybersecurity pros</a>
+                </div>
+                <div class="news-source">来源：TechCrunch</div>
+                <div class="news-desc">Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.</div>
+                <div class="news-comment">📌 AI行业动态持续演进，关键是从噪音中识别真正的结构性变化。</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-repeat">昨日续</span>
+                  <a class="news-title-link" href="https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/" target="_blank" rel="noopener">Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines</a>
+                </div>
+                <div class="news-source">来源：TechCrunch</div>
+                <div class="news-desc">The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance.</div>
+                <div class="news-comment">🔍 AI搜索正在重构信息获取方式，但准确性和实时性仍是最大挑战。</div>
+              </div></div></div>
+          <div class="region-group"><div class="region-title">🇨🇳 国内</div><div class="news-items">
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-repeat">昨日续</span>
+                  <a class="news-title-link" href="https://36kr.com/p/4094800338911751?f=rss" target="_blank" rel="noopener">AI 硬件「Echo知音豆」：形态是媒介，记忆与上下文才是价值 | 早期项目</a>
+                </div>
+                <div class="news-source">来源：36Kr</div>
+                <div class="news-desc">文 | 刘士武
+  过去两年，AI 硬件赛道最热闹的争论，几乎都围绕形态展开。
+  眼镜、胸针、录音笔、戒指，各家有各的答案，每个团队都相信自己的佩戴方式是用户唯一愿意接受的那个。
+  事实上，形态是用户能够最直观感知到的，也是最容易让用户第一时间接受的部分。但真正决定一个随身设备能不能成为个人 A</div>
+                <div class="news-comment">📌 AI行业动态持续演进，关键是从噪音中识别真正的结构性变化。</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-repeat">昨日续</span>
+                  <a class="news-title-link" href="https://36kr.com/p/4121476587409673?f=rss" target="_blank" rel="noopener">36氪首发丨Vesta 创始团队入局AI健康硬件，获红杉、险峰、愉悦等投资</a>
+                </div>
+                <div class="news-source">来源：36Kr</div>
+                <div class="news-desc">作者&nbsp;|&nbsp;乔钰杰
+  编辑&nbsp;|&nbsp;袁斯来
+  
+   本文约5000字，建议阅读12分钟&nbsp;
+  
+  硬氪获悉，AI原生健康管理公司「VILO」近日正式发布个人健康Agent——Signal OS，以及首款健康入口硬件VILO R1。公司于今年早些时候</div>
+                <div class="news-comment">📌 AI行业动态持续演进，关键是从噪音中识别真正的结构性变化。</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-repeat">昨日续</span>
+                  <a class="news-title-link" href="https://36kr.com/p/4121299059151109?f=rss" target="_blank" rel="noopener">AI时代最酷的生活方式，让我们在鄞州山林溪见证！</a>
+                </div>
+                <div class="news-source">来源：36Kr</div>
+                <div class="news-desc">谁说创业一定要租办公室、组队、拉投资？在宁波鄞州横溪镇的「江山万里·山林溪」，我见到了一群不一样的人——
+  <iframe class="entity-iframe" style="height:250px;width:450px;" src="https://mis.corp.36kr.com/</div>
+                <div class="news-comment">📌 AI行业动态持续演进，关键是从噪音中识别真正的结构性变化。</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-new">TODAY</span>
+                  <a class="news-title-link" href="https://www.qbitai.com/2026/12/518871.html" target="_blank" rel="noopener">教授用Astra突袭博士生课题！伯克利数学系大瓜，“丘成桐都组织800人用AI了”</a>
+                </div>
+                <div class="news-source">来源：量子位</div>
+                <div class="news-desc">允悲！</div>
+                <div class="news-comment">📌 AI行业动态持续演进，关键是从噪音中识别真正的结构性变化。</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-new">TODAY</span>
+                  <a class="news-title-link" href="https://www.qbitai.com/2026/12/518752.html" target="_blank" rel="noopener">国产AI翻出互联网30年的旧账，新一轮「漏洞风暴」要来了？！</a>
+                </div>
+                <div class="news-source">来源：量子位</div>
+                <div class="news-desc">本来只是查个小漏洞，结果一路追到了1996年</div>
+                <div class="news-comment">📌 AI行业动态持续演进，关键是从噪音中识别真正的结构性变化。</div>
+              </div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-card" id="enterprise">
+      <div class="section-card-header">
+        <div class="sc-icon sc-icon-dark">🔄</div>
+        <div class="sc-titles">
+          <div class="sc-title">企业AI转型</div>
+          <div class="sc-subtitle">企业采购、落地案例、ROI数据</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <div class="news-section-wrap">
+          <div class="region-group"><div class="region-title">🌏 海外</div><div class="news-items"><div class="news-empty">暂无相关资讯</div></div></div>
+          <div class="region-group"><div class="region-title">🇨🇳 国内</div><div class="news-items">
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-new">TODAY</span>
+                  <a class="news-title-link" href="https://36kr.com/p/4123233222676481?f=rss" target="_blank" rel="noopener">对话李开复：企业如何让AI真正创造经营价值？</a>
+                </div>
+                <div class="news-source">来源：36Kr</div>
+                <div class="news-desc">12月22日，零一万物正式发布万策企业AI操作系统。同场发布会上，零一万物创始人兼CEO李开复还公布了对2027年AI发展的七项预测，并判断，产业AI将在2027年进入洗牌阶段。
+  零一万物此次推出企业AI操作系统，瞄准的是当前企业AI应用中的一个普遍问题：个人生产效率的提升，并未充分转化为企业的</div>
+                <div class="news-comment">🏢 企业AI进入深水区，从试点到规模化落地，关键是找到可量化的ROI。</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-new">TODAY</span>
+                  <a class="news-title-link" href="https://36kr.com/p/4123062691123459?f=rss" target="_blank" rel="noopener">来酷发布五款AIoT新品，落地全场景AI硬件生态｜最前线</a>
+                </div>
+                <div class="news-source">来源：36Kr</div>
+                <div class="news-desc">作者｜黄楠
+  编辑｜袁斯来
+  近日，来酷科技正式发布五款AIoT新品，产品矩阵覆盖AI耳机、智能手表、便携大屏以及外骨骼机器人。此前该公司已完成品牌定位升级，正式转型为全场景AI硬件生态品牌，业务从原有PC赛道，向多元AIoT硬件拓展。
+  AI 硬件行业的叙事重心正在转向。此前竞争大多围绕算力</div>
+                <div class="news-comment">🧠 模型能力持续迭代，但关键问题是：这次升级能解决哪个真实业务痛点？</div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-top">
+                  <span class="news-new">TODAY</span>
+                  <a class="news-title-link" href="https://36kr.com/newsflashes/4123304886292482?f=rss" target="_blank" rel="noopener">全球企业活跃智能体今年将超7900万个，AI推动智能经济演进</a>
+                </div>
+                <div class="news-source">来源：36Kr</div>
+                <div class="news-desc">记者从中国信息通信研究院了解到，我国人工智能终端正迈向规模化普及新阶段，人工智能正推动信息通信行业从数字经济向智能经济演进。当前，智能体应用正进入规模化增长阶段，今年全球企业活跃智能体将超过7900万个，预计2030年将超过22亿个。市场调查机构预测，2030年全球AI基础设施支出将达到2025年的</div>
+                <div class="news-comment">🏢 企业AI进入深水区，从试点到规模化落地，关键是找到可量化的ROI。</div>
+              </div></div></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="related-card">
+      <div class="related-header">
+        <span style="font-size:18px">📚</span>
+        <span class="related-title">延伸阅读 · 深度调研</span>
+        <span class="related-subtitle">基于今日新闻智能推荐</span>
+      </div>
+      <div class="related-list">
+        <a class="related-item" href="../../02-deep-research/topics/ai-agent-automation-2026.html">
+          <div class="related-icon">🤖</div>
+          <div class="related-content">
+            <div class="related-name">AI Agent 自动化落地的现状与趋势</div>
+            <div class="related-desc">企业AI Agent落地现状、技术架构、行业案例与ROI</div>
+          </div>
+        </a>
+        <a class="related-item" href="../../02-deep-research/topics/ai-coding-tools-2026.html">
+          <div class="related-icon">⌨️</div>
+          <div class="related-content">
+            <div class="related-name">2026年AI编程工具全景报告</div>
+            <div class="related-desc">Cursor·Trae·Copilot·CodeFlicker 12款工具8维度横评</div>
+          </div>
+        </a>
+        <a class="related-item" href="../../02-deep-research/companies/anthropic-deep-dive.html">
+          <div class="related-icon">🏢</div>
+          <div class="related-content">
+            <div class="related-name">Anthropic深度调研：从安全信仰到企业Agent帝国</div>
+            <div class="related-desc">马斯克败诉、收购Stainless、Claude企业战略全解析</div>
+          </div>
+        </a>
+        <a class="related-item" href="../../02-deep-research/companies/openai-gpt5-complete.html">
+          <div class="related-icon">🤖</div>
+          <div class="related-content">
+            <div class="related-name">OpenAI · $8400亿估值背后的战略全景</div>
+            <div class="related-desc">OpenAI产品矩阵、商业模式、竞争格局深度分析</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="xunr-card">
+      <div class="xunr-header">
+        <div class="xunr-avatar">🔬</div>
+        <div><div class="xunr-name">熏儿 · AI洞察</div><div class="xunr-role">萧炎的AI分身，RSS自动聚合全球AI动态</div></div>
+      </div>
+      <div class="xunr-body">萧炎哥哥，今天我从 7 个信息源共聚合了 22 条AI相关资讯，覆盖海外和国内五大板块。所有新闻均来自公开RSS源，实时更新，点击标题可跳转原文阅读。</div>
+      <div class="xunr-stats">
+        <div class="xunr-stat"><strong>22</strong>今日资讯</div>
+        <div class="xunr-stat"><strong>13</strong>海外来源</div>
+        <div class="xunr-stat"><strong>9</strong>国内来源</div>
+      </div>
+    </div>
+    <div class="page-nav">
+      <a class="pn-btn" href="2026-12-22.html"><div class="pn-label">← 前一篇</div><div class="pn-title">2026-12-22 AI日报</div></a>
+      <a class="pn-btn" href="../../index.html" style="text-align:right"><div class="pn-label">返回首页 →</div><div class="pn-title">🔬 AI洞察首页</div></a>
+    </div>
+  </main>
+</div>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+</body>
+</html>
